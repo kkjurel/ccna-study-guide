@@ -1,0 +1,699 @@
+/* CCNA Zero to Hero - Modern Light Orange Theme Design System */
+
+:root {
+  /* HSL Colors - Vibrant Orange and Clean White Theme */
+  --bg-primary: 215, 20%, 94%;       /* Clean light slate grey */
+  --bg-secondary: 0, 0%, 100%;       /* Pure White */
+  --accent-blue: 24, 100%, 50%;      /* Primary Brand Orange (#FF6B00) */
+  --accent-purple: 14, 100%, 52%;    /* Vibrant Orange-Red for secondary highlights */
+  --accent-green: 145, 80%, 40%;     /* Rich Success Green */
+  --accent-red: 355, 85%, 50%;       /* Warning Red */
+  
+  --text-primary: 215, 25%, 15%;     /* Deep Slate Charcoal for rich legibility */
+  --text-secondary: 215, 12%, 48%;   /* Muted Slate Grey */
+  
+  --neon-glow-blue: 0 8px 24px rgba(255, 107, 0, 0.18);
+  --neon-glow-purple: 0 8px 24px rgba(255, 60, 0, 0.18);
+  
+  --font-core: 'Outfit', sans-serif;
+  --font-code: 'Fira Code', monospace;
+  
+  --phone-width: 410px;
+  --phone-height: 820px;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-core);
+  background-color: hsl(var(--bg-primary));
+  color: hsl(var(--text-primary));
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background subtle gradients */
+.cyber-glow-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 107, 0, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255, 60, 0, 0.06) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Smartphone Virtual Frame mockup (Desktop View) */
+.phone-frame-wrapper {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 12px;
+  border-radius: 46px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 
+    0 25px 60px -10px rgba(24, 50, 100, 0.12),
+    0 0 30px rgba(255, 107, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone-container {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background-color: #ffffff;
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.02);
+}
+
+/* Screen Notch status bar */
+.phone-notch-bar {
+  height: 42px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 22px 0 22px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  z-index: 99;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.notch-speaker {
+  width: 60px;
+  height: 4px;
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.notch-signals {
+  display: flex;
+  align-items: center;
+}
+
+/* Premium App Header Component */
+.app-header {
+  height: 65px;
+  background: #ffffff;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  z-index: 90;
+}
+
+.app-logo-text {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, hsl(var(--accent-blue)), hsl(var(--accent-purple)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-cyber-tag {
+  font-size: 9px;
+  font-weight: 800;
+  background: rgba(255, 107, 0, 0.1);
+  color: hsl(var(--accent-blue));
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 107, 0, 0.15);
+  letter-spacing: 0.5px;
+}
+
+.gamified-stats-badge {
+  display: flex;
+  gap: 8px;
+}
+
+.stat-badge-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* App Main Viewport Dynamic Router */
+.app-main-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+  scroll-behavior: smooth;
+  background-color: #f8fafc;
+}
+
+/* Scrollbar customizations */
+.app-main-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+.app-main-viewport::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+}
+
+.app-screen {
+  display: none;
+  animation: fadeInScreen 0.35s ease-out forwards;
+}
+
+.app-screen.active-screen {
+  display: block;
+}
+
+@keyframes fadeInScreen {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glassmorphism Cards - Adapted for Modern Light Feel */
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(149, 157, 165, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Welcome Cyber Banner home dashboard */
+.welcome-cyber-banner {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.08), rgba(255, 60, 0, 0.04));
+  border: 1px solid rgba(255, 107, 0, 0.15);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.welcome-cyber-banner h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.welcome-cyber-banner p {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.text-glow-blue {
+  color: hsl(var(--accent-blue));
+  text-shadow: 0 1px 3px rgba(255, 107, 0, 0.1);
+}
+.text-glow-purple {
+  color: hsl(var(--accent-purple));
+  text-shadow: 0 1px 3px rgba(255, 60, 0, 0.1);
+}
+
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 12px;
+}
+
+.stat-box h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 4px 0;
+  color: #64748b;
+}
+
+.continue-learning-widget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cyber-badge {
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  color: #d95d00;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* Cyber Neon Action Buttons */
+.cyber-btn {
+  font-family: var(--font-core);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--accent-blue)), hsl(var(--accent-purple)));
+  color: #fff;
+  box-shadow: var(--neon-glow-blue);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 5px rgba(255, 107, 0, 0.3);
+}
+
+.btn-outline {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.btn-outline:active {
+  background: #f8fafc;
+}
+
+/* Recommended Topic Cards Grid */
+.topics-grid-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topic-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.topic-item-card:hover {
+  background: #fafafc;
+  border-color: rgba(255, 107, 0, 0.3);
+  transform: translateX(3px);
+}
+
+.topic-details-area h4 {
+  font-size: 13px;
+  font-weight: bold;
+  color: hsl(var(--text-primary));
+}
+
+.topic-details-area p {
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.topic-xp-indicator {
+  font-size: 10px;
+  font-weight: 800;
+  color: hsl(var(--accent-blue));
+  background: rgba(255, 107, 0, 0.08);
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+/* Swipeable / Interactive Lesson Cards View */
+.learn-header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lesson-card-viewport {
+  width: 100%;
+  perspective: 1000px;
+  margin: 15px 0;
+}
+
+.concept-lesson-card {
+  width: 100%;
+  min-height: 280px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(149, 157, 165, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s;
+}
+
+.concept-header-area h3 {
+  font-size: 16px;
+  color: hsl(var(--accent-blue));
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.concept-body-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.concept-body-text b {
+  color: hsl(var(--accent-blue));
+}
+
+/* Analogy style block */
+.concept-analogy-box {
+  background: rgba(255, 107, 0, 0.06);
+  border-left: 3px solid hsl(var(--accent-blue));
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 15px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #475569;
+}
+
+.lesson-card-nav-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+/* Cisco CLI Interactive Sandbox styled terminal */
+.cli-sandbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.port-status-pill {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-family: var(--font-code);
+}
+
+.port-state-red {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.port-state-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid #10b981;
+}
+
+.terminal-body {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 120px;
+  max-height: 120px;
+  overflow-y: auto;
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+/* Active visual labs selector buttons styling */
+.labs-selector-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+.labs-selector-list::-webkit-scrollbar {
+  height: 3px;
+}
+.labs-selector-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.lab-tab-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-family: var(--font-core);
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.lab-tab-btn.active-tab {
+  background: rgba(255, 107, 0, 0.1);
+  border-color: hsl(var(--accent-blue));
+  color: #d95d00;
+}
+
+.lab-render-frame {
+  min-height: 300px;
+  padding: 15px;
+  background: #ffffff;
+}
+
+/* Visual Simulator Canvas Components */
+.cable-path {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 6;
+  animation: signalflow 15s linear infinite;
+}
+
+@keyframes signalflow {
+  to { stroke-dashoffset: -100; }
+}
+
+.node-circle {
+  transition: all 0.3s;
+  fill: #f8fafc;
+  stroke: #94a3b8;
+}
+.node-group:hover .node-circle {
+  r: 32;
+  stroke: #ff6b00;
+  filter: drop-shadow(0 4px 8px rgba(255, 107, 0, 0.2));
+}
+
+/* Slider Custom design */
+.cyber-slider {
+  -webkit-appearance: none;
+  background: #e2e8f0;
+  height: 6px;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid #cbd5e1;
+}
+.cyber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: hsl(var(--accent-blue));
+  cursor: pointer;
+  box-shadow: var(--neon-glow-blue);
+  border: 2px solid #fff;
+}
+
+/* Quiz Option list selectors */
+.quiz-option-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 15px;
+  color: #334155;
+  text-align: left;
+  font-family: var(--font-core);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.quiz-option-btn:hover {
+  background: #f8fafc;
+  border-color: rgba(255, 107, 0, 0.3);
+}
+
+.quiz-option-btn.opt-correct {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: hsl(var(--accent-green));
+  color: #10b981;
+}
+
+.quiz-option-btn.opt-incorrect {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: hsl(var(--accent-red));
+  color: #ef4444;
+}
+
+.active-card-box {
+  background: rgba(255, 107, 0, 0.06);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+  animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Avatar Profiles */
+.profile-avatar-glow::after {
+  content: '';
+  position: absolute;
+  top: -4px; left: -4px; right: -4px; bottom: -4px;
+  border-radius: 50%;
+  border: 2px dashed hsl(var(--accent-blue));
+  animation: rotateGlow 20s linear infinite;
+}
+
+@keyframes rotateGlow {
+  to { transform: rotate(360deg); }
+}
+
+.badge-item-unlocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 107, 0, 0.06);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  padding: 10px;
+  border-radius: 12px;
+  width: 75px;
+  text-align: center;
+  animation: scaleIn 0.4s;
+}
+
+/* Navigation bottom layout bar positioning */
+.app-bottom-nav {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 10px;
+  z-index: 100;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #64748b;
+  font-family: var(--font-core);
+  font-size: 10px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  fill: #64748b;
+  transition: all 0.2s;
+}
+
+.nav-item:hover, .nav-item.active-nav {
+  color: hsl(var(--accent-blue));
+}
+
+.nav-item.active-nav .nav-icon {
+  fill: hsl(var(--accent-blue));
+  filter: drop-shadow(0 2px 6px rgba(255, 107, 0, 0.3));
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE DESIGN - Seamless smartphone frame swap for actual mobile screens */
+@media (max-width: 480px) {
+  body {
+    align-items: stretch;
+    background-color: #ffffff;
+  }
+
+  .phone-frame-wrapper {
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    height: 100vh;
+  }
+
+  .phone-container {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCNA Zero to Hero - Hinglish Cyber Edition</title>
+  <!-- Outfit Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background neon particles overlay -->
+  <div class="cyber-glow-particles"></div>
+
+  <!-- Primary Smartphone container wrapper -->
+  <div class="phone-frame-wrapper">
+    <div class="phone-container">
+      
+      <!-- Top Notch Status Bar -->
+      <div class="phone-notch-bar">
+        <div class="notch-time" id="notch-clock">20:30</div>
+        <div class="notch-speaker"></div>
+        <div class="notch-signals">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="#00f0ff">
+            <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-1.47-1.99-2.35-4.47-2.35-7.15 0-6.63 5.37-12 12-12s12 5.37 12 12c0 2.68-.88 5.16-2.35 7.14l-1.62-1.79C23.26 16.07 24 14.12 24 12c0-4.97-4.03-9-9-9zm0 4c-2.76 0-5 2.24-5 5 0 1.25.46 2.39 1.21 3.29l1.43-1.58C9.23 13.15 9 12.6 9 12c0-1.66 1.34-3 3-3s3 1.34 3 3c0 .6-.23 1.15-0.64 1.71l1.43 1.58c0.75-.9 1.21-2.04 1.21-3.29 0-2.76-2.24-5-5-5zm0 8c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+          </svg>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="#00f0ff" style="margin-left: 4px;">
+            <path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- App Header Dashboard (Inside phone frame) -->
+      <header class="app-header">
+        <div class="logo-area">
+          <span class="logo-cyber-tag">CCNA</span>
+          <h1 class="app-logo-text">Zero to Hero</h1>
+        </div>
+        <div class="gamified-stats-badge">
+          <!-- Streak Badge -->
+          <div class="stat-badge-item" title="Daily Fire Streak">
+            <span class="badge-icon">🔥</span>
+            <span id="header-streak-count">1</span>
+          </div>
+          <!-- XP Badge -->
+          <div class="stat-badge-item" title="Unlocks & Achievements XP">
+            <span class="badge-icon text-cyan">⚡</span>
+            <span id="header-xp-val">0 XP</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Screens Container -->
+      <main class="app-main-viewport" id="app-viewport">
+
+        <!-- 1. HOME SCREEN VIEW -->
+        <section id="screen-home" class="app-screen active-screen">
+          <div class="welcome-cyber-banner">
+            <h2 class="text-glow-blue">Swagat hai, Future Network Hero! 👋</h2>
+            <p>Networking seekho bilkul aasan **Hinglish** me, visual explorer maps aur Packet Tracer guides ke sath!</p>
+          </div>
+
+          <!-- Daily Networking Fact Card Widget -->
+          <div class="glass-card" style="margin-bottom: 18px; border-color: rgba(255, 107, 0, 0.25); background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 107, 0, 0.03));">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <span class="cyber-badge" style="background: rgba(255, 107, 0, 0.15)">💡 DAILY NETWORKING FACT</span>
+              <span style="font-size: 14px;">🔥</span>
+            </div>
+            <p id="daily-fact-text" style="font-size: 11px; line-height: 1.45; color: #475569;">
+              Mike Muuss ne 1983 me sabse pehle <b>'Ping'</b> command ka script likha tha computer diagnostics ke liye!
+            </p>
+          </div>
+
+          <!-- Portals to Premium Modules (Network Explorer / Lab Guides) -->
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+            <button class="cyber-btn btn-primary" id="btn-portal-explorer" style="width: 100%; padding: 12px; font-size: 13px; border-radius: 14px;">
+              🧭 Launch Network Explorer Mode (Visual Map)
+            </button>
+            <button class="cyber-btn btn-outline" id="btn-portal-labs" style="width: 100%; padding: 12px; font-size: 13px; border-radius: 14px; border-color: rgba(255,107,0,0.3); color: #d95d00; font-weight: bold; background: #fff;">
+              🧪 9 Practical Packet Tracer Lab Guides
+            </button>
+          </div>
+
+          <!-- Quick Stats Cards Grid -->
+          <div class="grid-2-cols" style="margin: 15px 0;">
+            <div class="stat-box glass-card">
+              <span style="font-size: 20px;">🛡️</span>
+              <h4 class="text-cyan">Cyber Rank</h4>
+              <p id="home-user-level" style="font-weight: bold; font-size: 13px;">Networking Cadet</p>
+            </div>
+            <div class="stat-box glass-card">
+              <span style="font-size: 20px;">🏆</span>
+              <h4 class="text-purple">Streak Multiplier</h4>
+              <p style="font-weight: bold; font-size: 13px;">1.2x Active</p>
+            </div>
+          </div>
+
+          <!-- Continue Learning prompt -->
+          <div class="continue-learning-widget glass-card" id="widget-continue-learning">
+            <div style="flex: 1;">
+              <span class="cyber-badge">LAST VISITED</span>
+              <h3 id="continue-lesson-title" style="margin-top: 5px; font-size: 14px;">1. Networking Basics</h3>
+              <p style="font-size: 10px; color: #64748b;">Let's finish Unicast & Duplex models!</p>
+            </div>
+            <button class="cyber-btn btn-primary" id="btn-home-continue">Resume ⚡</button>
+          </div>
+
+          <h3 class="section-title text-cyan" style="margin: 20px 0 10px 0;">Select Recommended Chapter</h3>
+          
+          <!-- Dynamic Chapter badging Grid -->
+          <div class="topics-grid-list" id="home-topics-list-container">
+            <!-- Loaded dynamically in app.js -->
+          </div>
+        </section>
+
+
+        <!-- 1B. NETWORK EXPLORER VIEW -->
+        <section id="screen-explorer" class="app-screen">
+          <div class="learn-header-nav">
+            <button id="btn-back-explorer-home" class="cyber-btn btn-outline" style="padding: 5px 12px; font-size: 12px;">← Back to Home</button>
+            <span class="cyber-badge" style="background: rgba(255,107,0,0.15)">Interactive Map</span>
+          </div>
+
+          <h2 class="text-cyan" style="margin: 10px 0 5px 0;">Network Explorer Mode</h2>
+          <p style="font-size: 11px; color: #64748b; margin-bottom: 12px;">Tap any device node to explore its function, real-life analogy, and network layer details!</p>
+
+          <div class="glass-card" style="padding: 10px; text-align: center; background: #fff;">
+            <svg id="explorer-topology-svg" viewBox="0 0 800 350" width="100%" style="max-height: 250px;">
+              <!-- Topology links -->
+              <path d="M 120 220 L 260 220" class="cable-path" stroke="#cbd5e1" stroke-width="2.5" />
+              <path d="M 260 220 L 400 130" class="cable-path" stroke="#cbd5e1" stroke-width="2.5" />
+              <path d="M 260 220 L 400 220" class="cable-path" stroke="#cbd5e1" stroke-width="2.5" />
+              <path d="M 400 130 C 480 80, 560 80, 640 130" class="cable-path" stroke="#cbd5e1" stroke-width="2.5" />
+              <path d="M 400 220 L 520 220" class="cable-path" stroke="#cbd5e1" stroke-width="2.5" />
+
+              <!-- LAN PC Node -->
+              <g class="node-group explorer-node" data-node="pc" transform="translate(120, 220)" style="cursor: pointer;">
+                <circle r="25" class="node-circle" />
+                <text y="5" text-anchor="middle" fill="#d95d00" font-weight="bold" font-size="11">PC1</text>
+                <text y="38" text-anchor="middle" fill="#64748b" font-size="10">End Device</text>
+              </g>
+
+              <!-- LAN Switch Node -->
+              <g class="node-group explorer-node" data-node="switch" transform="translate(260, 220)" style="cursor: pointer;">
+                <circle r="25" class="node-circle" />
+                <text y="5" text-anchor="middle" fill="#d95d00" font-weight="bold" font-size="11">Switch</text>
+                <text y="38" text-anchor="middle" fill="#64748b" font-size="10">L2 Access</text>
+              </g>
+
+              <!-- WAN Gateway Router Node -->
+              <g class="node-group explorer-node" data-node="router" transform="translate(400, 220)" style="cursor: pointer;">
+                <circle r="25" class="node-circle" />
+                <text y="5" text-anchor="middle" fill="#d95d00" font-weight="bold" font-size="11">Router</text>
+                <text y="38" text-anchor="middle" fill="#64748b" font-size="10">L3 Gateway</text>
+              </g>
+
+              <!-- Wireless Access Point Node -->
+              <g class="node-group explorer-node" data-node="ap" transform="translate(400, 130)" style="cursor: pointer;">
+                <circle r="25" class="node-circle" />
+                <text y="5" text-anchor="middle" fill="#d95d00" font-weight="bold" font-size="11">WiFi AP</text>
+                <text y="38" text-anchor="middle" fill="#64748b" font-size="10">Wireless L1</text>
+              </g>
+
+              <!-- Google Web Server Node -->
+              <g class="node-group explorer-node" data-node="server" transform="translate(640, 130)" style="cursor: pointer;">
+                <circle r="25" class="node-circle" />
+                <text y="5" text-anchor="middle" fill="#d95d00" font-weight="bold" font-size="11">Server</text>
+                <text y="38" text-anchor="middle" fill="#64748b" font-size="10">Data Center</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Interactive Node Explainer Modal card -->
+          <div id="explorer-node-card" class="glass-card active-card-box" style="margin-top: 15px; display: none;">
+            <h4 id="explorer-node-title" class="text-cyan" style="margin-bottom: 5px;">🧭 Device Inspector</h4>
+            <div id="explorer-node-body" style="font-size: 12px; line-height: 1.5; color: #334155;">
+              Tap any network device node above to scan its systems!
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 1C. PRACTICAL LAB GUIDES VIEW -->
+        <section id="screen-practical-labs" class="app-screen">
+          <div class="learn-header-nav">
+            <button id="btn-back-practical-home" class="cyber-btn btn-outline" style="padding: 5px 12px; font-size: 12px;">← Back to Home</button>
+            <span class="cyber-badge" style="background: rgba(255,107,0,0.15)">Cisco Labs</span>
+          </div>
+
+          <h2 class="text-cyan" style="margin: 10px 0 5px 0;">Packet Tracer Lab Guides</h2>
+          <p style="font-size: 11px; color: #64748b; margin-bottom: 12px;">Deploy the following 9 step-by-step practical guides to master actual Cisco IOS device configuration!</p>
+
+          <!-- State A: Guides select index -->
+          <div id="practical-lab-directory-view">
+            <div class="topics-grid-list" id="practical-labs-list-container">
+              <!-- Dynamically populated in app.js -->
+            </div>
+          </div>
+
+          <!-- State B: Lab Guide Sheet Viewer -->
+          <div id="practical-lab-sheet-view" style="display: none;">
+            <div class="breadcrumb-nav-line" style="font-size: 10px; color: #888; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <span>Labs &gt; <span id="breadcrumb-lab-title" class="text-cyan">VLAN Setup</span></span>
+              <button id="btn-exit-lab-sheet" class="cyber-btn btn-outline" style="padding: 2px 8px; font-size: 9px;">Select Lab ↩</button>
+            </div>
+
+            <div class="glass-card" style="padding: 15px; display: flex; flex-direction: column; gap: 12px;">
+              <h3 id="lab-sheet-title" class="text-cyan">VLAN Configuration Lab</h3>
+              
+              <div>
+                <b style="font-size: 12px; color: #1e293b;">🎯 Lab Objective:</b>
+                <p id="lab-sheet-objective" style="font-size: 11.5px; color: #475569; margin-top: 4px; line-height: 1.4;"></p>
+              </div>
+
+              <div>
+                <b style="font-size: 12px; color: #1e293b;">🔧 Cisco IOS Configuration Commands:</b>
+                <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; margin-top: 5px;">
+                  <pre id="lab-sheet-commands" style="font-family: var(--font-code); font-size: 10.5px; color: #00ff80; overflow-x: auto; line-height: 1.45;"></pre>
+                </div>
+              </div>
+
+              <div>
+                <b style="font-size: 12px; color: #1e293b;">🔍 Verification Command & Expected Output:</b>
+                <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #1e293b; margin-top: 5px;">
+                  <pre id="lab-sheet-output" style="font-family: var(--font-code); font-size: 10.5px; color: #00f0ff; overflow-x: auto; line-height: 1.45;"></pre>
+                </div>
+              </div>
+
+              <div class="concept-analogy-box" style="margin-top: 0; background: rgba(239, 68, 68, 0.05); border-left-color: #ef4444;">
+                <b style="color: #ef4444;">🛡️ Troubleshooting & Traps:</b>
+                <p id="lab-sheet-trouble" style="margin-top: 4px; line-height: 1.4;"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 2. LEARN LESSON SCREEN VIEW -->
+        <section id="screen-learn" class="app-screen">
+
+          <div class="learn-header-nav">
+            <button id="btn-back-to-curriculum" class="cyber-btn btn-outline" style="padding: 5px 12px; font-size: 12px;">← Chapters</button>
+            <span class="cyber-badge" id="learn-topic-difficulty">Medium</span>
+          </div>
+
+          <h2 id="learn-topic-heading" class="text-cyan" style="margin: 10px 0;">OSI Reference Model</h2>
+          
+          <!-- State A: Subtopic Directory Grid -->
+          <div id="learn-directory-view">
+            <h4 class="text-purple" style="margin-bottom: 12px; font-size: 13px;">Select Sub-Topic to Start Learning:</h4>
+            <div class="topics-grid-list" id="learn-subtopics-list" style="margin-bottom: 15px;">
+              <!-- Dynamically populated in app.js -->
+            </div>
+          </div>
+
+          <!-- State B: Active Cards Lesson Viewer -->
+          <div id="learn-lesson-view" style="display: none;">
+            <div class="breadcrumb-nav-line" style="font-size: 10px; color: #888; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <span>Learn &gt; <span id="breadcrumb-subtopic" class="text-cyan">Sub-Topic</span></span>
+              <button id="btn-exit-lesson" class="cyber-btn btn-outline" style="padding: 2px 8px; font-size: 9px;">Change Sub-topic ↩</button>
+            </div>
+            
+            <div class="lesson-card-viewport">
+              <div class="lesson-card-wrapper" id="lesson-card-container">
+                <!-- Rendered Dynamically in app.js -->
+              </div>
+            </div>
+
+            <!-- Card Navigations -->
+            <div class="lesson-card-nav-controls">
+              <button id="btn-prev-card" class="cyber-btn btn-outline">← Prev</button>
+              <span id="lesson-card-counter" style="font-family: monospace; font-size: 13px;">1 / 3</span>
+              <button id="btn-next-card" class="cyber-btn btn-primary">Next →</button>
+            </div>
+          </div>
+
+          <!-- INTEGRATED TERMINAL SANDBOX (Conditional CLI box) -->
+          <div id="cli-sandbox-wrapper" class="glass-card" style="margin-top: 20px; display: none;">
+            <div class="cli-sandbox-header">
+              <span class="text-cyan">💻 Cisco Router CLI Sandbox</span>
+              <span class="cyber-badge" style="background: rgba(0,255,128,0.2); color: #00ff80;">Active</span>
+            </div>
+            <p style="font-size: 11px; color: #aaa; margin-bottom: 8px;">Try typing actual configuration commands like: <br>`enable` -> `configure terminal` -> `interface fa0/0` -> `no shutdown`</p>
+            
+            <!-- Dynamic interface alert box -->
+            <div id="cli-visual-router-state" style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.4); padding: 8px; border-radius: 4px; border: 1px solid #333; margin-bottom: 10px;">
+              <span style="font-size: 12px; font-weight: bold;">Port status: <b>Fa0/0</b></span>
+              <span class="port-status-pill port-state-red" id="visual-port-pill">SHUTDOWN 🔴</span>
+            </div>
+
+            <!-- Terminal box -->
+            <div class="terminal-body">
+              <div id="terminal-history" style="font-family: 'Fira Code', monospace; font-size: 11px; line-height: 1.4; color: #00f0ff;">
+                Router&gt;
+              </div>
+              <div class="terminal-input-row" style="display: flex; align-items: center; margin-top: 5px;">
+                <span id="terminal-prompt" style="font-family: 'Fira Code', monospace; font-size: 11px; color: #00f0ff; margin-right: 5px;">Router&gt;</span>
+                <input type="text" id="terminal-input" style="flex: 1; background: transparent; border: none; outline: none; font-family: 'Fira Code', monospace; font-size: 11px; color: #fff;" autocomplete="off" placeholder="Type command here...">
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 3. VISUAL LABS SCREEN VIEW -->
+        <section id="screen-labs" class="app-screen">
+          <div class="screen-header">
+            <h2 class="text-glow-blue">Interactive Visual Labs 🧪</h2>
+            <p>Pick a simulator to watch network packets and subnet metrics change dynamically!</p>
+          </div>
+
+          <!-- Labs selectors tab list -->
+          <div class="labs-selector-list" id="labs-tab-menu">
+            <button class="lab-tab-btn active-tab" data-lab="packet-journey">Packet Journey 🚀</button>
+            <button class="lab-tab-btn" data-lab="osi-encapsulation">OSI Encapsulation 📦</button>
+            <button class="lab-tab-btn" data-lab="subnetting-calculator">Subnetting Slider 🎚️</button>
+            <button class="lab-tab-btn" data-lab="routing-trace">Routing Trace 📍</button>
+            <button class="lab-tab-btn" data-lab="vlan-isolation">VLAN Isolation 🔒</button>
+            <button class="lab-tab-btn" data-lab="dhcp-dora">DHCP DORA ⚡</button>
+            <button class="lab-tab-btn" data-lab="nat-translation">NAT Translate 📍</button>
+            <button class="lab-tab-btn" data-lab="wireless-roaming">Wireless BSS 📡</button>
+            <button class="lab-tab-btn" data-lab="ospf-convergence">OSPF States 🔗</button>
+            <button class="lab-tab-btn" data-lab="stp-election">STP Election 🌳</button>
+            <button class="lab-tab-btn" data-lab="tcp-handshake">TCP Handshake 🤝</button>
+            <button class="lab-tab-btn" data-lab="arp-resolution">ARP Resolution 📬</button>
+          </div>
+
+          <!-- Dynamic visual lab injector block -->
+          <div class="lab-render-frame glass-card" id="lab-render-container">
+            <!-- Svg simulators loaded here via labs.js -->
+          </div>
+        </section>
+
+
+        <!-- 4. QUIZ SECTION SCREEN VIEW -->
+        <section id="screen-quiz" class="app-screen">
+          <div class="screen-header">
+            <h2 class="text-glow-purple">CCNA Quiz Arena 🏆</h2>
+            <p>Test your knowledge with genuine CCNA practice modules and secure XP rewards!</p>
+          </div>
+
+          <div id="quiz-setup-panel" class="glass-card" style="padding: 15px;">
+            <h4 class="text-cyan">Select Quiz Category</h4>
+            <div class="topics-grid-list" id="quiz-topics-select-container" style="margin-top: 15px;">
+              <!-- Sourced automatically from topics database in curriculum.js -->
+            </div>
+          </div>
+
+          <!-- Active Question Board -->
+          <div id="quiz-question-box" class="glass-card" style="display: none; padding: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+              <span class="cyber-badge" id="quiz-question-badge">Basics Quiz</span>
+              <span id="quiz-timer" style="font-family: monospace; font-size: 12px; color: #00f0ff;">XP multiplier active</span>
+            </div>
+            
+            <h3 id="quiz-question-text" style="font-size: 16px; line-height: 1.5; margin-bottom: 20px;">Walkie-talkie kis communication mode ka example hai?</h3>
+            
+            <div id="quiz-options-list" style="display: flex; flex-direction: column; gap: 10px;">
+              <!-- Option buttons loaded dynamically in app.js -->
+            </div>
+
+            <!-- Instant Remarks box -->
+            <div id="quiz-feedback-box" class="active-card-box" style="margin-top: 15px; display: none;">
+              <h4 id="quiz-feedback-title" style="margin-bottom: 5px;">Shabaash! Ekdum Sahi! 🎉</h4>
+              <p id="quiz-feedback-desc" style="font-size: 12px; line-height: 1.4; color: #ccc;">Walkie-talkie half duplex mode me bolta hai.</p>
+              <button id="btn-quiz-next" class="cyber-btn btn-primary" style="margin-top: 12px; width: 100%;">Next Question →</button>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- 5. PROFILE SCREEN VIEW -->
+        <section id="screen-profile" class="app-screen">
+          <div class="screen-header text-center" style="margin-bottom: 20px;">
+            <div class="profile-avatar-glow" style="display: inline-block; position: relative;">
+              <circle r="40" fill="#000" />
+              <span style="font-size: 40px; filter: drop-shadow(0 0 10px #bd00ff);">🤖</span>
+            </div>
+            <h2 id="profile-name" class="text-glow-purple" style="margin-top: 10px;">CCNA Cyber Hero</h2>
+            <span class="cyber-badge" id="profile-rank-badge">Networking Intern</span>
+          </div>
+
+          <!-- Stats breakdown widgets -->
+          <div class="grid-2-cols" style="margin-bottom: 20px;">
+            <div class="stat-box glass-card">
+              <span style="font-size: 20px; color: #00f0ff;">⚡</span>
+              <h4>Total XP</h4>
+              <p id="profile-total-xp" style="font-size: 20px; font-weight: bold;">0 XP</p>
+            </div>
+            <div class="stat-box glass-card">
+              <span style="font-size: 20px; color: #ff3c00;">🔥</span>
+              <h4>Streak</h4>
+              <p id="profile-streak" style="font-size: 20px; font-weight: bold;">1 Day</p>
+            </div>
+          </div>
+
+          <!-- Badges / Achievements -->
+          <div class="glass-card" style="padding: 15px; margin-bottom: 15px;">
+            <h4 class="text-cyan" style="margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 5px;">🏆 Unlocked Badges</h4>
+            <div id="profile-badges-container" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+              <!-- Badges rendered in app.js -->
+            </div>
+          </div>
+
+          <!-- Admin controls -->
+          <div class="glass-card" style="padding: 15px; text-align: center;">
+            <h4 class="text-purple">Manage Progress</h4>
+            <p style="font-size: 11px; color: #aaa; margin-bottom: 12px;">This resets all accumulated XP, streak calendars, and unlocked badge arrays.</p>
+            <button id="btn-reset-profile" class="cyber-btn btn-outline" style="border-color: #ff3c00; color: #ff3c00;">Reset Progress 🗑️</button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Frosted Floating Bottom Navigation Menu -->
+      <nav class="app-bottom-nav">
+        <button class="nav-item active-nav" data-screen="home">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-screen="learn">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z M5 13.18v4L12 21l7-3.82v-4L12 17L5 13.18z"/>
+          </svg>
+          <span>Learn</span>
+        </button>
+        <button class="nav-item" data-screen="labs">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+          </svg>
+          <span>Labs</span>
+        </button>
+        <button class="nav-item" data-screen="quiz">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H8v-2h8v2zm0-4H8V8h8v2z"/>
+          </svg>
+          <span>Quiz</span>
+        </button>
+        <button class="nav-item" data-screen="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- Sourced Javascript elements -->
+  <script src="curriculum.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
